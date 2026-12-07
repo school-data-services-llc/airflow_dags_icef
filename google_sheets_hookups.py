@@ -21,7 +21,7 @@ with DAG(
     'google_sheets_hookups',
     default_args=default_args,
     description='Scrape Google Sheet, and get placeholder names to populate Big Query Table. Also send over Intent to Return',
-    schedule_interval='0 1 * * 1-5',  # Adjust the schedule as needed
+    schedule_interval='0 5,11,16 * * 1-5',  # 5 AM, 11 AM, and 4 PM Monday–Friday
     start_date=datetime(2023, 1, 1),
     catchup=False,
 ) as dag:

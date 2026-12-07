@@ -26,7 +26,7 @@ with DAG(
     dag_id='illuminate_dag',
     default_args=default_args,
     description='A Docker-based DAG to handle Illuminate API calls',
-    schedule_interval='0 5 * * *',  # Every day at 5:00 AM
+    schedule_interval='0 4 * * *',  # Every day at 4:00 AM
     start_date=datetime(2023, 1, 1),
     catchup=False,
     max_active_runs=1

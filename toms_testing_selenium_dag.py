@@ -31,7 +31,7 @@ default_args = {
     'email_on_retry': True,
     'retry_delay': timedelta(minutes=5),
     'execution_timeout': timedelta(minutes=50),
-    'email': ['2015samtaylor@gmail.com', 'jback@icefps.org', 'spealer@icefps.org'],
+    'email': ['2015samtaylor@gmail.com'], #'jback@icefps.org', 'spealer@icefps.org'
     'catchup': False,  # Do not backfill the DAG
 }
 
@@ -40,8 +40,8 @@ with DAG(
     'toms_state_testing_selenium_dag',
     default_args=default_args,
     description='A Dag for State Testing Selenium donwloads ELPAC or CERS files',
-    # Every hour on the hour, every day (scheduler default timezone, e.g. America/Chicago in airflow.cfg)
-    schedule_interval='0 * * * *',
+    # Once a day at 6:00 AM (scheduler default timezone, e.g. America/Chicago in airflow.cfg)
+    schedule_interval='0 4 * * *',
     catchup=False,
     max_active_runs=1,
 ) as dag:
@@ -50,7 +50,7 @@ with DAG(
     download_directory = '/home/g2015samtaylor/git_directory/state_testing/elpac_or_cers_selenium/downloads/'
     bq_project_id = 'icef-437920'
     bq_dataset_id = 'state_testing'
-    bq_table_id = 'state_testing_continuous_25-26'
+    bq_table_id = 'state_testing_continuous_26-27'
     new_rows_dir = '/home/g2015samtaylor/git_directory/state_testing/elpac_or_cers_selenium/new_rows_daily'
     # Default to append mode due to occasional lower-row snapshots from Selenium/CERS.
     # Set to 'full_refresh' to pivot back to WRITE_TRUNCATE behavior.
@@ -91,7 +91,7 @@ with DAG(
                 'ICEF Inglewood Elementary Charter Academy'
             ]
             for school in school_name_strings:
-                automation.download_school_reports(school, '2025-26')
+                automation.download_school_reports(school, '2026-27')
 
             target_dir = os.path.join(working_dir, 'stacked_dir')
             stacked = stack_files(
